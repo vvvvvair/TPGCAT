@@ -62,7 +62,7 @@ python train.py \
 
 ### 2. Fine-tune our pretrained TPGCAT model
 
-[Download the pretrained TPGCAT weights](https://example.com/TPGCAT/checkpoint0002_weights.pth).
+[Download the pretrained TPGCAT weights](https://drive.google.com/file/d/18RS8is79gntN9noimSGR1w4zAhTF-LUN/view?usp=sharing).
 
 Place `checkpoint.pth` in the project root or pass its local path to `--weights`. 
 

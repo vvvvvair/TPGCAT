@@ -9,11 +9,7 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Pattern%20Recognition-2026-blue" alt="Pattern Recognition 2026">
   <img src="https://img.shields.io/badge/Task-Table%20Structure%20Recognition-green" alt="Table Structure Recognition">
-  <img src="https://img.shields.io/badge/Code-Coming%20Soon-orange" alt="Code Coming Soon">
 </p>
-
-> 🚧 **Release status:** We are organizing the code, pretrained models, data processing scripts, and the MixTable benchmark. They will be released progressively in this repository.
-
 
 ## Overview
 
@@ -41,6 +37,61 @@ We propose **TPGCAT (Text Prior-Guided Cell Alignment Transformer)**, a cascaded
 - **MixTable benchmark.**  
   We introduce a real-world generalization benchmark containing diverse table styles, domains, languages, and content types.
 
+
+## Installation
+
+Run the following commands from the project root, where `train.py` and `infer.py` are located.
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+## Training
+
+The training JSON follows the COCO style with `images` and `annotations`. Each cell annotation includes `image_id`, a text box (`bbox`), a cell box (`cell_bbox`), and `logic_axis`. Both boxes use `[x, y, width, height]` in original image pixels. Logical positions use zero-based, inclusive `[start_row, end_row, start_col, end_col]` indices.
+
+### 1. Train from scratch
+
+```bash
+python train.py \
+    --images data/train \
+    --annotations data/train.json \
+    --epochs 36 --batch-size 8 \
+    --output runs
+```
+
+### 2. Fine-tune our pretrained TPGCAT model
+
+[Download the pretrained TPGCAT weights](https://example.com/TPGCAT/checkpoint0002_weights.pth).
+
+Place `checkpoint.pth` in the project root or pass its local path to `--weights`. 
+
+```bash
+python train.py \
+    --images data/train \
+    --annotations data/train.json \
+    --weights checkpoint.pth \
+    --epochs 36 --batch-size 8 \
+    --output runs/finetune
+```
+
+## Inference
+
+Pass a single table image or a directory of images. 
+
+```bash
+python infer.py -r checkpoint.pth -f data/table.png -o pred/ -v
+python infer.py -r checkpoint.pth -f data/images/ -o pred/ -v
+```
+
+For `table.png`, the output directory contains two files by default.
+
+| File | Contents |
+| --- | --- |
+| `table.xml` | cell annotations with `bndbox` and `logic_axis` |
+| `table.jpg` | Predicted cells outlined in red with logical positions in blue |
+
+Use `--no-visual` to save only XML.
 
 ## MixTable Dataset
 
